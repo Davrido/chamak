@@ -25,6 +25,17 @@ f.querySelectorAll('.chlp-nahledy button').forEach(function (b, i) {
 b.addEventListener('click', function () { g.scrollTo({ left: g.children[i].offsetLeft - g.children[0].offsetLeft }); });
 });
 });
+/* ---------- galerie: na počítači nejdřív tři řady ---------- */
+var mozaika = document.getElementById('chlp-mozaika');
+if (mozaika) {
+var vic = document.querySelector('.chlp-vic');
+mozaika.classList.add('sbalena');
+vic.hidden = false;
+vic.querySelector('button').addEventListener('click', function () {
+mozaika.classList.remove('sbalena');
+vic.hidden = true;
+});
+}
 /* ---------- celé recenze v okně ---------- */
 (function () {
 var karty = Array.from(document.querySelectorAll('.chlp-ref figure'));
