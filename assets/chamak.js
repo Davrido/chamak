@@ -25,6 +25,57 @@ f.querySelectorAll('.chlp-nahledy button').forEach(function (b, i) {
 b.addEventListener('click', function () { g.scrollTo({ left: g.children[i].offsetLeft - g.children[0].offsetLeft }); });
 });
 });
+/* ---------- celé recenze v okně ---------- */
+(function () {
+var karty = Array.from(document.querySelectorAll('.chlp-ref figure'));
+var okno = document.createElement('dialog');
+if (typeof okno.showModal !== 'function') { return; }
+if (!karty.length) { return; }
+function prvek(typ, trida, kam, text) {
+var e = document.createElement(typ);
+if (trida) { e.className = trida; }
+if (text) { e.textContent = text; }
+kam.appendChild(e);
+return e;
+}
+okno.className = 'chlp-okno';
+okno.setAttribute('aria-labelledby', 'chlp-okno-jmeno');
+var list = prvek('div', 'list', okno);
+var kdo = prvek('div', 'kdo', list);
+var portret = prvek('img', '', kdo);
+var jmeno = prvek('strong', '', kdo);
+var zavrit = prvek('button', '', kdo, 'Zavřít');
+var obsah = prvek('div', 'obsah', list);
+var dole = prvek('div', 'dole', list);
+var dalsiRecenze = prvek('button', '', dole, 'Další recenze');
+var ktera = 0;
+zavrit.type = 'button';
+dalsiRecenze.type = 'button';
+jmeno.id = 'chlp-okno-jmeno';
+portret.alt = '';
+obsah.tabIndex = 0;
+document.body.appendChild(okno);
+function ukaz(i) {
+ktera = i;
+portret.src = karty[i].querySelector('img').src;
+jmeno.textContent = karty[i].querySelector('figcaption span').textContent;
+obsah.textContent = '';
+karty[i].querySelectorAll('.cela p').forEach(function (p) { obsah.appendChild(p.cloneNode(true)); });
+obsah.scrollTop = 0;
+}
+karty.forEach(function (k, i) {
+k.addEventListener('click', function (e) {
+e.preventDefault();
+ukaz(i);
+if (window.innerWidth === document.documentElement.clientWidth) { document.documentElement.style.overflow = 'hidden'; }
+okno.showModal();
+});
+});
+dalsiRecenze.addEventListener('click', function () { ukaz((ktera + 1) % karty.length); });
+zavrit.addEventListener('click', function () { okno.close(); });
+okno.addEventListener('click', function (e) { if (e.target === okno) { okno.close(); } });
+okno.addEventListener('close', function () { document.documentElement.style.overflow = ''; });
+})();
 /* ---------- trojitá linka: závěs pod logem a brána ---------- */
 var klid = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var hlava = lista.querySelector('.chlp-cary');
