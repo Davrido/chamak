@@ -129,7 +129,7 @@ var o = T.odstup + i * T.krok + dech + q * (m.w > 760 ? 22 + i * 38 : 8 + i * 14
 var pul = (b.r - b.l) / 2, L = b.l - o, R = b.r + o, stred = (b.l + b.r) / 2, yc = b.t + pul;
 if (b.typ === 'rovna') { usecka(body, -30, 3 + i * T.krok, b.w + 30, 3 + i * T.krok); }
 if (b.typ === 'zem') {
-var y = b.h - 6 - i * 8, r = 46 - i * 8;
+var y = b.h - 6 - i * 8, r = Math.max(12, Math.min(46, b.l - 6) - i * 8);
 usecka(body, -40, y, L - r, y);
 kruznice(body, L - r, y - r, r, PI / 2, 0);
 usecka(body, L, y - r, L, yc);
