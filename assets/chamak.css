@@ -113,9 +113,13 @@
 .chlp-okno::backdrop{background:rgba(39,26,19,.62)}
 @keyframes chlp-okno{from{opacity:0;transform:translateY(18px)}}
 .chlp-okno .list{display:flex;flex-direction:column;flex:1;min-width:0}
-.chlp-okno .kdo{display:flex;align-items:center;gap:16px;padding:20px 22px 16px;border-bottom:1.5px solid #ecdcc4}
-.chlp-okno .kdo img{flex:0 0 auto;width:64px;height:76px;object-fit:cover;border-radius:64px 64px 8px 8px}
-.chlp-okno .kdo strong{flex:1;font-family:'Kalnia',Georgia,serif;font-weight:500;font-size:clamp(20px,5.4vw,26px);line-height:1.2;color:#481e49;text-wrap:balance}
+.chlp-okno .kdo{display:flex;align-items:center;gap:14px;padding:18px 18px 14px 22px;border-bottom:1.5px solid #ecdcc4}
+.chlp-okno .kdo img{flex:0 0 60px;width:60px;height:72px;object-fit:cover;border-radius:60px 60px 8px 8px}
+.chlp-okno .jmeno{flex:1 1 0;min-width:0}
+.chlp-okno .jmeno strong{display:block;font-family:'Kalnia',Georgia,serif;font-weight:500;font-size:clamp(20px,5.4vw,26px);line-height:1.2;color:#481e49;overflow-wrap:anywhere}
+.chlp-okno .jmeno small{display:block;margin-top:3px;font-size:16px;line-height:1.3;color:#583c06}.chlp-okno .jmeno small:empty{display:none}
+.chlp-okno .kdo button{position:relative;flex:0 0 46px;width:46px;height:46px;min-height:0;padding:0;align-self:flex-start}
+.chlp-okno .kdo button::before,.chlp-okno .kdo button::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:2.4px;margin:-1.2px 0 0 -9px;border-radius:2px;background:currentColor;transform:rotate(45deg)}.chlp-okno .kdo button::after{transform:rotate(-45deg)}
 .chlp-okno .obsah{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:22px 26px 10px}
 .chlp-okno .obsah:focus-visible{outline:3px solid var(--indigo);outline-offset:-3px}
 .chlp-okno .obsah p{margin:0 0 14px;font-size:18px;line-height:1.6}
@@ -123,6 +127,7 @@
 .chlp-okno button{min-height:44px;padding:11px 22px 9px;border:2px solid #481e49;border-radius:999px;background:#fffaf2;color:#481e49;font-family:'Hind',Arial,sans-serif;font-weight:600;font-size:16.5px;line-height:1.3;cursor:pointer}
 .chlp-okno button:hover{background:#481e49;color:#fffaf2}.chlp-okno button:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
 .chlp-okno .dole button{border-color:#a85400;background:#a85400;color:#fff}.chlp-okno .dole button:hover{border-color:#7a3d00;background:#7a3d00}
+.chlp .nw{white-space:nowrap}
 .chlp-ref figcaption{display:flex;align-items:center;gap:14px;font-weight:600;line-height:1.3;color:#fffaf2}
 .chlp-ref figcaption img{width:62px;height:74px;object-fit:cover;border-radius:62px 62px 8px 8px;flex:0 0 auto}
 .chlp .svestka a:not(.tl){color:#f3c48f}
