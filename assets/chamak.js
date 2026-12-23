@@ -35,13 +35,13 @@ var symbol = hlava.querySelector('.znak-symbol');
 var radek1 = hlava.querySelector('.znak-1');
 var radek2 = hlava.querySelector('.znak-2');
 var hero = document.querySelector('.chlp-hero');
-var prechody = document.querySelectorAll('.chlp-cary linearGradient');
+var prechody = document.querySelectorAll('.chlp-cary:not(.stoji) linearGradient');
 var SMER = [1, -1, 1];
 var m = {};
 var brany = [];
 document.querySelectorAll('[data-brana]').forEach(function (ram) {
 var svg = ram.querySelector('.chlp-cary');
-brany.push({ ram: ram, typ: ram.getAttribute('data-brana'), obl: ram.querySelector('.oblouk, .vyrez'), cary: svg.querySelectorAll('.c'), videt: true });
+brany.push({ ram: ram, typ: ram.getAttribute('data-brana'), obl: ram.querySelector('.oblouk'), cary: svg.querySelectorAll('.c'), videt: true });
 });
 var clona = 1, p = 0, rychlost = 0, cil = 0, scroll = 0, minule = 0, ceka = false;
 var KLID = 2.5; /* menší číslo = pomalejší a klidnější pohyb */
@@ -92,7 +92,6 @@ var TVAR = {
 zem: { odstup: 11, krok: 9, vlna: 2.3, delka: 230, dech: 1.5 },
 cela: { odstup: 9, krok: 9, vlna: 2.3, delka: 170, dech: 1.5 },
 otevrena: { odstup: 9, krok: 9, vlna: 2.3, delka: 170, dech: 1.5 },
-mala: { odstup: 6, krok: 0, vlna: 1.5, delka: 120, dech: 1.2 },
 rovna: { odstup: 0, krok: 5, vlna: 1.2, delka: 260, dech: 0 }
 };
 var HUSTOTA = window.innerWidth > 760 ? 14 : 18;
@@ -144,7 +143,7 @@ usecka(body, L, b.b + 40, L, yc);
 kruznice(body, stred, yc, pul + o, PI, 2 * PI);
 usecka(body, R, yc, R, b.b + 40);
 }
-if (b.typ === 'cela' || b.typ === 'mala') {
+if (b.typ === 'cela') {
 var B = b.b + o, rr = 10 + o;
 usecka(body, L, B - rr, L, yc);
 kruznice(body, stred, yc, pul + o, PI, 2 * PI);
@@ -163,7 +162,7 @@ p[0] += p[2] * v;
 p[1] += p[3] * v;
 });
 }
-c.setAttribute('d', hladkaCesta(body, b.typ === 'cela' || b.typ === 'mala'));
+c.setAttribute('d', hladkaCesta(body, b.typ === 'cela'));
 });
 }
 function krok(cas) {
