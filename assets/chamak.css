@@ -99,7 +99,7 @@
 .chlp-ceka p{font-size:17px;line-height:1.5;margin:0}
 .chlp-kuchyne{display:grid;grid-template-columns:4fr 7fr;gap:64px;align-items:center}
 .chlp-kuchyne .pani{border-radius:400px 400px 18px 18px;overflow:hidden}.chlp .chlp-kuchyne .pani img{width:100%;aspect-ratio:3/4;object-fit:cover}
-.chlp-kuchyne .jidla{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}.chlp .chlp-kuchyne .jidla img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px}
+.chlp-kuchyne .jidla{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}.chlp .chlp-kuchyne .jidla img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 25%;border-radius:18px}
 .chlp-mozaika{display:grid;gap:14px;margin-top:36px}
 .chlp-mozaika .radek{display:flex;gap:14px}
 .chlp-mozaika.sbalena .radek:nth-child(n+4){display:none}.chlp-vic{margin:26px 0 0;text-align:center}.chlp .chlp-vic button{font-family:inherit;border:0;cursor:pointer}
