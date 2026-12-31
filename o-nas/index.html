@@ -10,7 +10,7 @@
 /* Náhled: když prohlížeč drží starou verzi, načte se sama nová. */
 fetch('../verze.txt?' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
 v = v.trim();
-if (v && v !== '0f8aaa69' && location.search.indexOf(v) === -1) { location.replace(location.pathname + '?v=' + v + location.hash); }
+if (v && v !== 'a8d24c8b' && location.search.indexOf(v) === -1) { location.replace(location.pathname + '?v=' + v + location.hash); }
 }).catch(function () {});
 </script>
 <meta name="theme-color" content="#fffaf2">
@@ -19,7 +19,7 @@ if (v && v !== '0f8aaa69' && location.search.indexOf(v) === -1) { location.repla
 <meta property="og:image" content="https://davrido.github.io/chamak/assets/img/nahled-odkazu.jpg">
 <link rel="alternate" hreflang="en" href="https://davrido.github.io/chamak/en/about-us/">
 <link rel="icon" type="image/png" href="../assets/img/ikona.png">
-<link rel="stylesheet" href="../assets/zaklad.css?v=0f8aaa69">
+<link rel="stylesheet" href="../assets/zaklad.css?v=a8d24c8b">
 </head>
 <body>
 <div id="boxed-wrapper"><div id="wrapper"><div class="fusion-tb-header">
@@ -58,7 +58,7 @@ html:has(.chh):not(:has(.chlp)){scroll-padding-top:110px}
 .chh nav{display:flex;align-items:center;gap:2px;margin-right:auto}
 .chh nav .chh-vrch{display:none}
 .chh details{margin:0;padding:0;border:0;background:none;position:relative}
-.chh summary,.chh .chh-pol{display:flex;align-items:center;gap:7px;margin:0;padding:11px 9px 9px;border-radius:10px;color:#481e49;font-family:inherit;font-weight:600;font-size:17px;line-height:1.3;white-space:nowrap;cursor:pointer;list-style:none}
+.chh summary,.chh .chh-pol{display:flex;align-items:center;gap:6px;margin:0;padding:11px 7px 9px;border-radius:10px;color:#481e49;font-family:inherit;font-weight:600;font-size:17px;line-height:1.3;white-space:nowrap;cursor:pointer;list-style:none}
 .chh summary::-webkit-details-marker{display:none}
 .chh summary::after{content:"";width:7px;height:7px;border-right:2px solid #cb6904;border-bottom:2px solid #cb6904;transform:translateY(-2px) rotate(45deg)}
 .chh details[open]>summary::after{transform:translateY(2px) rotate(225deg)}
@@ -108,9 +108,36 @@ body:has(.chh):not(:has(.chlp)) #wrapper{padding-bottom:calc(62px + env(safe-are
 body:has(.chh) .to-top-container{display:none!important}}
 @media (max-width:374px){.chh-hlava{padding-inline:14px}.chh-hlava img{height:56px}.chh .chh-tl{font-size:14px;padding:13px 12px 11px;white-space:nowrap}.chh .chh-wa{gap:7px}.chh-wa b{font-size:14px}.chh-in{padding:9px 10px;gap:8px}}
 @media (max-width:320px){.chh .chh-tl{white-space:normal}}
+/* přepínač jazyka */
+a.chj,.chh a.chj,.chlp-kontakt a.chj,.chlp a.chj{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;flex:0 0 auto;padding:3px;border-radius:999px;background:#f6ebdd;box-shadow:inset 0 0 0 1.5px #dcc6a4;font-family:'Hind',Arial,sans-serif;font-size:15px;line-height:1;text-decoration:none!important;-webkit-tap-highlight-color:transparent;transition:box-shadow .2s}
+.chj i{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:#481e49;transition:transform .26s cubic-bezier(.3,1.3,.5,1)}
+.chj-en i{transform:translateX(100%)}
+.chj span{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 8px 0 6px;color:#481e49;transition:color .2s}
+.chj b{font-weight:600;transform:translateY(1px)}
+.chj svg{display:block;flex:0 0 auto;width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 1.5px #fffaf2;transition:transform .26s cubic-bezier(.3,1.3,.5,1)}
+.chj-cs .a,.chj-en .b,.chj-cs.jede .b,.chj-en.jede .a{color:#fff}
+.chj-cs.jede .a,.chj-en.jede .b{color:#481e49}
+.chj-cs.jede i{transform:translateX(100%)}.chj-en.jede i{transform:none}
+.chj:focus-visible{outline:3px solid #1081bf;outline-offset:2px}
+@media (hover:hover){.chj:hover{box-shadow:inset 0 0 0 1.5px #cb6904}
+.chj-cs:not(.jede):hover i{transform:translateX(5px)}.chj-en:not(.jede):hover i{transform:translateX(calc(100% - 5px))}
+.chj-cs:hover .b svg,.chj-en:hover .a svg{transform:scale(1.18) rotate(-10deg)}
+.chj-cs:not(.jede):hover .b,.chj-en:not(.jede):hover .a{color:#a85400}}
+@media (prefers-reduced-motion:reduce){.chj i,.chj svg{transition:none}}
+a.chj.siroky,.chh nav a.siroky,.chlp-kontakt nav a.siroky{display:none}
+@media (max-width:1279px){.chh nav a.siroky,.chlp-kontakt nav a.siroky{display:grid;max-width:340px;margin:22px auto 0;font-size:18px}.chj.siroky span{height:48px;gap:10px}.chj.siroky svg{width:24px;height:24px}}
+a.chj.mobil,.chh a.chj.mobil,.chlp a.chj.mobil{display:none}
+@media (max-width:920px){.chj.lista b{display:none}.chj.lista span{padding:0 8px}}
+@media (max-width:760px){.chh a.chj.lista,.chlp-kontakt a.chj.lista{display:none}.chh a.chj.mobil,.chlp a.chj.mobil{display:inline-grid;margin-left:auto;margin-right:10px}.chj.mobil b{display:none}.chj.mobil span{padding:0 7px;height:38px}.chj.mobil svg{width:22px;height:22px}}
+@media (max-width:374px){.chh a.chj.mobil,.chlp a.chj.mobil{margin-right:7px}.chj.mobil span{padding:0 5px}}
+/* místo v liště: přepínač se musí vejít vedle menu a tlačítka */
+@media (min-width:1280px){.chh-in,.chlp-kontakt .in{gap:14px!important}.chh nav>details>summary,.chh nav>.chh-pol,.chlp-kontakt nav>details>summary,.chlp-kontakt nav>.polozka{font-size:16.5px!important;padding-inline:6px!important}.chh .chh-in .chh-tl,.chlp-kontakt .in>.tl{padding-inline:17px!important}}
+@media (min-width:761px) and (max-width:900px){.chh-in .chh-wa span,.chlp-kontakt .in>.wa span{display:none}}
+@media (max-width:760px){.chh-hlava>a:first-child img,.chlp-hlava>a:first-child img{height:min(66px,calc((100vw - 224px)/3.42))!important}}
+@media (max-width:374px){.chh-hlava>a:first-child img,.chlp-hlava>a:first-child img{height:calc((100vw - 204px)/3.42)!important}}
 </style>
 <div class="chh chh-cs">
-<div class="chh-hlava"><a href="../"><img src="../assets/img/chamak-logo-vodorovne.webp" width="1040" height="304" alt="Chamak Ayurveda, úvodní stránka" /></a><button type="button" class="chh-otevrit" aria-expanded="false">Menu</button><span class="chh-cary"></span></div>
+<div class="chh-hlava"><a href="../"><img src="../assets/img/chamak-logo-vodorovne.webp" width="1040" height="304" alt="Chamak Ayurveda, úvodní stránka" /></a><a class="chj chj-cs mobil" href="../en/" lang="en" hreflang="en" aria-label="Switch to English" title="English"><i></i><span class="a"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fff" d="M0 0h24v12H0z"/><path fill="#d7141a" d="M0 12h24v12H0z"/><path fill="#11457e" d="M0 0l13 12L0 24z"/></svg><b>CZ</b></span><span class="b"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1f3a7a" d="M0 0h24v24H0z"/><path stroke="#fff" stroke-width="5" d="M0 0l24 24M24 0L0 24"/><path stroke="#cf142b" stroke-width="1.8" d="M0 0l24 24M24 0L0 24"/><path stroke="#fff" stroke-width="7.4" d="M12 0v24M0 12h24"/><path stroke="#cf142b" stroke-width="4.2" d="M12 0v24M0 12h24"/></svg><b>EN</b></span></a><button type="button" class="chh-otevrit" aria-expanded="false">Menu</button><span class="chh-cary"></span></div>
 <div class="chh-lista"><div class="chh-in">
 <a class="chh-logo" href="../"><img src="../assets/img/chamak-logo-vodorovne.webp" width="1040" height="304" alt="Chamak Ayurveda, úvodní stránka" /></a>
 <nav aria-label="Hlavní menu">
@@ -119,8 +146,9 @@ body:has(.chh) .to-top-container{display:none!important}}
 <details><summary>Panchakarma</summary><ul><li><a href="https://chamakayurveda.com/cs/panchakarma-procedury/" target="_blank" rel="noopener">Léčebný program</a></li><li><a href="https://chamakayurveda.com/cs/ajurveda/" target="_blank" rel="noopener">Co je ajurvéda</a></li><li><a href="https://chamakayurveda.com/cs/naturopatie/" target="_blank" rel="noopener">Naturopatie</a></li></ul></details>
 <details><summary>Před cestou</summary><ul><li><a href="../caste-dotazy/">Časté dotazy</a></li><li><a href="https://chamakayurveda.com/cs/jak-se-dostat-do-indie-bezpecne/" target="_blank" rel="noopener">Jak se dostat do Indie bezpečně</a></li></ul></details>
 <details><summary>O&nbsp;nás</summary><ul><li><a href="../o-nas/">Lenka a&nbsp;náš tým</a></li><li><a href="https://chamakayurveda.com/cs/reference/" target="_blank" rel="noopener">Videa s&nbsp;klienty</a></li><li><a href="https://chamakayurveda.com/gallery-retreat-kerala/" target="_blank" rel="noopener">Fotogalerie</a></li><li><a href="https://chamakayurveda.com/cs/publikace/" target="_blank" rel="noopener">Publikace</a></li></ul></details>
-<a class="chh-pol" href="../kontakt/">Kontakt</a><a class="chh-pol chh-jazyk" href="../en/" lang="en">English</a>
+<a class="chh-pol" href="../kontakt/">Kontakt</a><a class="chj chj-cs siroky" href="../en/" lang="en" hreflang="en" aria-label="Switch to English" title="English"><i></i><span class="a"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fff" d="M0 0h24v12H0z"/><path fill="#d7141a" d="M0 12h24v12H0z"/><path fill="#11457e" d="M0 0l13 12L0 24z"/></svg><b>Čeština</b></span><span class="b"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1f3a7a" d="M0 0h24v24H0z"/><path stroke="#fff" stroke-width="5" d="M0 0l24 24M24 0L0 24"/><path stroke="#cf142b" stroke-width="1.8" d="M0 0l24 24M24 0L0 24"/><path stroke="#fff" stroke-width="7.4" d="M12 0v24M0 12h24"/><path stroke="#cf142b" stroke-width="4.2" d="M12 0v24M0 12h24"/></svg><b>English</b></span></a>
 </nav>
+<a class="chj chj-cs lista" href="../en/" lang="en" hreflang="en" aria-label="Switch to English" title="English"><i></i><span class="a"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fff" d="M0 0h24v12H0z"/><path fill="#d7141a" d="M0 12h24v12H0z"/><path fill="#11457e" d="M0 0l13 12L0 24z"/></svg><b>CZ</b></span><span class="b"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1f3a7a" d="M0 0h24v24H0z"/><path stroke="#fff" stroke-width="5" d="M0 0l24 24M24 0L0 24"/><path stroke="#cf142b" stroke-width="1.8" d="M0 0l24 24M24 0L0 24"/><path stroke="#fff" stroke-width="7.4" d="M12 0v24M0 12h24"/><path stroke="#cf142b" stroke-width="4.2" d="M12 0v24M0 12h24"/></svg><b>EN</b></span></a>
 <a class="chh-wa" href="https://wa.me/420775493168?text=Dobr%C3%BD%20den%2C%20Lenko%2C%20zaj%C3%ADm%C3%A1%20m%C4%9B%20ajurv%C3%A9dsk%C3%BD%20pobyt%20v%20Indii." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#2f7a38"/><path d="M9.2 10.6c0-.9.7-1.6 1.6-1.6h1.7c.6 0 1.1.4 1.3 1l.6 2c.1.5 0 1-.4 1.4l-1 .9c.8 1.7 2 2.9 3.7 3.7l.9-1c.4-.4.9-.5 1.4-.4l2 .6c.6.2 1 .7 1 1.3v1.7c0 .9-.7 1.6-1.6 1.6C14.2 21.8 9.2 16.8 9.2 10.6z" fill="#fff"/></svg><span><small>WhatsApp</small><b>+420&nbsp;775&nbsp;493&nbsp;168</b></span></a>
 <a class="chh-tl" href="../rozhovor/">Rezervovat rozhovor</a>
 <button type="button" class="chh-otevrit" aria-expanded="false">Menu</button>
@@ -128,7 +156,7 @@ body:has(.chh) .to-top-container{display:none!important}}
 <div class="chh-misto"></div>
 </div>
 <div class="chh chh-en">
-<div class="chh-hlava"><a href="../en/"><img src="../assets/img/chamak-logo-vodorovne.webp" width="1040" height="304" alt="Chamak Ayurveda, home page" /></a><button type="button" class="chh-otevrit" aria-expanded="false">Menu</button><span class="chh-cary"></span></div>
+<div class="chh-hlava"><a href="../en/"><img src="../assets/img/chamak-logo-vodorovne.webp" width="1040" height="304" alt="Chamak Ayurveda, home page" /></a><a class="chj chj-en mobil" href="../" lang="cs" hreflang="cs" aria-label="Přepnout do češtiny" title="Čeština"><i></i><span class="a"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fff" d="M0 0h24v12H0z"/><path fill="#d7141a" d="M0 12h24v12H0z"/><path fill="#11457e" d="M0 0l13 12L0 24z"/></svg><b>CZ</b></span><span class="b"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1f3a7a" d="M0 0h24v24H0z"/><path stroke="#fff" stroke-width="5" d="M0 0l24 24M24 0L0 24"/><path stroke="#cf142b" stroke-width="1.8" d="M0 0l24 24M24 0L0 24"/><path stroke="#fff" stroke-width="7.4" d="M12 0v24M0 12h24"/><path stroke="#cf142b" stroke-width="4.2" d="M12 0v24M0 12h24"/></svg><b>EN</b></span></a><button type="button" class="chh-otevrit" aria-expanded="false">Menu</button><span class="chh-cary"></span></div>
 <div class="chh-lista"><div class="chh-in">
 <a class="chh-logo" href="../en/"><img src="../assets/img/chamak-logo-vodorovne.webp" width="1040" height="304" alt="Chamak Ayurveda, home page" /></a>
 <nav aria-label="Main menu">
@@ -137,8 +165,9 @@ body:has(.chh) .to-top-container{display:none!important}}
 <details><summary>Panchakarma</summary><ul><li><a href="https://chamakayurveda.com/panchakarma/" target="_blank" rel="noopener">Treatment programme</a></li><li><a href="https://chamakayurveda.com/ayurveda/" target="_blank" rel="noopener">What is Ayurveda</a></li><li><a href="https://chamakayurveda.com/naturopatie-en/" target="_blank" rel="noopener">Naturopathy</a></li></ul></details>
 <details><summary>Before you go</summary><ul><li><a href="../en/faq/">Questions and answers</a></li><li><a href="https://chamakayurveda.com/how-to-travel-to-india-safely/" target="_blank" rel="noopener">How to travel to India safely</a></li></ul></details>
 <details><summary>About us</summary><ul><li><a href="../en/about-us/">Lenka and our team</a></li><li><a href="https://chamakayurveda.com/testimonials/" target="_blank" rel="noopener">Client videos</a></li><li><a href="https://chamakayurveda.com/gallery-retreat-kerala/" target="_blank" rel="noopener">Photo gallery</a></li><li><a href="https://chamakayurveda.com/publications/" target="_blank" rel="noopener">Publications</a></li></ul></details>
-<a class="chh-pol" href="../en/contact/">Contact</a><a class="chh-pol chh-jazyk" href="../" lang="cs">Čeština</a>
+<a class="chh-pol" href="../en/contact/">Contact</a><a class="chj chj-en siroky" href="../" lang="cs" hreflang="cs" aria-label="Přepnout do češtiny" title="Čeština"><i></i><span class="a"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fff" d="M0 0h24v12H0z"/><path fill="#d7141a" d="M0 12h24v12H0z"/><path fill="#11457e" d="M0 0l13 12L0 24z"/></svg><b>Čeština</b></span><span class="b"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1f3a7a" d="M0 0h24v24H0z"/><path stroke="#fff" stroke-width="5" d="M0 0l24 24M24 0L0 24"/><path stroke="#cf142b" stroke-width="1.8" d="M0 0l24 24M24 0L0 24"/><path stroke="#fff" stroke-width="7.4" d="M12 0v24M0 12h24"/><path stroke="#cf142b" stroke-width="4.2" d="M12 0v24M0 12h24"/></svg><b>English</b></span></a>
 </nav>
+<a class="chj chj-en lista" href="../" lang="cs" hreflang="cs" aria-label="Přepnout do češtiny" title="Čeština"><i></i><span class="a"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fff" d="M0 0h24v12H0z"/><path fill="#d7141a" d="M0 12h24v12H0z"/><path fill="#11457e" d="M0 0l13 12L0 24z"/></svg><b>CZ</b></span><span class="b"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1f3a7a" d="M0 0h24v24H0z"/><path stroke="#fff" stroke-width="5" d="M0 0l24 24M24 0L0 24"/><path stroke="#cf142b" stroke-width="1.8" d="M0 0l24 24M24 0L0 24"/><path stroke="#fff" stroke-width="7.4" d="M12 0v24M0 12h24"/><path stroke="#cf142b" stroke-width="4.2" d="M12 0v24M0 12h24"/></svg><b>EN</b></span></a>
 <a class="chh-wa" href="https://wa.me/420775493168?text=Hello%20Lenka%2C%20I%20am%20interested%20in%20an%20Ayurvedic%20retreat%20in%20India." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#2f7a38"/><path d="M9.2 10.6c0-.9.7-1.6 1.6-1.6h1.7c.6 0 1.1.4 1.3 1l.6 2c.1.5 0 1-.4 1.4l-1 .9c.8 1.7 2 2.9 3.7 3.7l.9-1c.4-.4.9-.5 1.4-.4l2 .6c.6.2 1 .7 1 1.3v1.7c0 .9-.7 1.6-1.6 1.6C14.2 21.8 9.2 16.8 9.2 10.6z" fill="#fff"/></svg><span><small>WhatsApp</small><b>+420&nbsp;775&nbsp;493&nbsp;168</b></span></a>
 <a class="chh-tl" href="../en/interview/">Book a&nbsp;call</a>
 <button type="button" class="chh-otevrit" aria-expanded="false">Menu</button>
@@ -166,10 +195,20 @@ if (a.getAttribute('href') === location.pathname) { a.setAttribute('aria-current
 });
 document.addEventListener('click', function (e) { zavriSkupiny(e.target); });
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { otevri(false); } });
-/* přepínač jazyka vede na stejnou stránku v druhém jazyce, když existuje */
-var jazyk = h.querySelector('.chh-jazyk');
-var cil = document.querySelector('link[rel="alternate"][hreflang^="' + jazyk.lang + '"]');
-if (cil) { jazyk.href = cil.href; }
+});
+document.querySelectorAll('.chj').forEach(function (p) {
+var cil = document.querySelector('link[rel="alternate"][hreflang^="' + p.lang + '"]');
+var pary = [['/cs/rozhovor/', '/interview/']];
+if (cil) { p.href = cil.href; } else { pary.forEach(function (d) { var i = d.indexOf(location.pathname); if (i !== -1) { p.href = d[1 - i]; } }); }
+if (p.dataset.hotovo) { return; }
+p.dataset.hotovo = '1';
+p.addEventListener('click', function (e) {
+if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
+e.preventDefault();
+p.classList.add('jede');
+setTimeout(function () { location.href = p.href; }, 240);
+});
+window.addEventListener('pageshow', function () { p.classList.remove('jede'); });
 });
 })();
 </script>

@@ -1,0 +1,65 @@
+<!-- wp:html -->
+<!-- Chamak Ayurveda – okno s newsletterem (EN) – celé vložit do obsahu popupu v Popup Makeru -->
+<div class="chn">
+<style>
+/* malé okno v rohu místo okna přes celou stránku, nastavení Popup Makeru přebíjí samo */
+html:has(.pum-active .chn),html:has(.pum-active .chn) body{overflow:visible!important;padding-right:0!important;margin-right:0!important}
+.pum:has(.chn),.pum.pum-overlay:has(.chn){background:none!important;pointer-events:none!important;overflow:visible!important}
+.pum:has(.chn) .pum-container{position:fixed!important;inset:auto 24px 24px auto!important;width:400px!important;min-width:0!important;max-width:calc(100vw - 32px)!important;height:auto!important;max-height:calc(100vh - 140px)!important;margin:0!important;padding:0!important;border:0!important;border-radius:24px!important;background:#fffaf2!important;box-shadow:0 0 0 1.5px #dcc6a4,0 18px 50px rgba(72,30,73,.28)!important;overflow:hidden auto!important;pointer-events:auto!important}
+.pum:has(.chn) .pum-content{padding:0!important;margin:0!important;max-height:none!important;outline:0}
+.pum:has(.chn) .pum-content>p:empty{display:none}
+.pum:has(.chn) .pum-close{position:absolute!important;inset:19px 12px auto auto!important;width:40px!important;height:40px!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:#f6ebdd!important;box-shadow:none!important;color:#481e49!important;font:400 26px/40px Arial,sans-serif!important;text-shadow:none!important;text-align:center!important;cursor:pointer;z-index:3}
+.pum:has(.chn) .pum-close:hover{background:#481e49!important;color:#fffaf2!important}
+.chn{font-family:'Hind',Arial,sans-serif;font-size:17px;line-height:1.45;color:#271a13;padding:32px 26px 24px;background:linear-gradient(#1081bf,#1081bf) 0 0/100% 2px no-repeat,linear-gradient(#cb6904,#cb6904) 0 5px/100% 2px no-repeat,linear-gradient(#a9ab7f,#a9ab7f) 0 10px/100% 2px no-repeat,#fffaf2}
+.chn *{box-sizing:border-box}
+.chn .chn-vrch{display:flex;align-items:center;gap:20px;margin:0 34px 18px 4px}
+.chn .chn-vrch img{flex:0 0 auto;display:block;width:78px;height:98px;margin:0;object-fit:cover;border-radius:99px 99px 8px 8px;box-shadow:0 0 0 3px #fffaf2,0 0 0 4.5px #cb6904}
+.chn .chn-vrch h2{margin:0 0 6px!important;padding:0;font-family:'Kalnia',Georgia,serif!important;font-weight:500!important;font-size:25px!important;line-height:1.15!important;letter-spacing:0!important;color:#481e49!important;text-transform:none}
+.chn .chn-vrch p{margin:0;font-size:16px;color:#583c06}
+.chn fieldset{border:0;margin:0;padding:0}
+.chn .frm_fields_container{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px!important}
+.chn .frm_fields_container>.frm_form_field{grid-column:1/-1!important;width:auto!important;margin:0!important;padding:0!important}
+.chn .frm_fields_container>:has(input[type=email]){order:-1}
+.chn:not(.cele) .frm_fields_container>.frm_form_field:not(:has(input[type=email])):not(:has(.frm_submit)){display:none!important}
+.chn .frm_fields_container>.frm_half:not(:has(input[type=email])){grid-column:span 1!important}
+.chn .frm_primary_label{display:block;margin:0 0 5px!important;padding:0!important;font-family:inherit!important;font-weight:600!important;font-size:15px!important;line-height:1.35!important;color:#481e49!important}
+.chn .frm_primary_label:not(:has(.frm_required:not(:empty))):empty{display:none}
+.chn .vertical_radio>.frm_primary_label{display:none!important}
+.chn .frm_required{color:#a85400!important}
+.chn :is(input[type=text],input[type=email]):not(.frm_verify){display:block;width:100%!important;height:auto!important;min-height:0!important;margin:0!important;padding:12px 14px 10px!important;border:1.5px solid #d9c4a5!important;border-radius:12px!important;background:#fff!important;box-shadow:none!important;font-family:inherit!important;font-size:17px!important;line-height:1.35!important;color:#271a13!important}
+.chn :is(input[type=text],input[type=email]):focus{border-color:#cb6904!important;outline:2px solid #cb6904!important;outline-offset:0}
+.chn .frm_checkbox{margin:0!important}
+.chn .frm_checkbox label{display:grid!important;grid-template-columns:22px 1fr;gap:10px;margin:0!important;padding:0!important;font-family:inherit!important;font-weight:400!important;font-size:15px!important;line-height:1.4!important;color:#271a13!important;text-indent:0!important}
+.chn .frm_checkbox input{width:20px!important;height:20px!important;margin:1px 0 0!important;accent-color:#a85400}
+.chn .frm_description{margin:6px 0 0!important;font-family:inherit!important;font-size:13px!important;line-height:1.4!important;color:#583c06!important}
+.chn .frm_submit{margin:0!important;padding:0!important}
+.chn .frm_submit button{display:block!important;width:100%!important;height:auto!important;margin:0!important;padding:14px 20px 12px!important;border:0!important;border-radius:999px!important;background:#a85400!important;box-shadow:none!important;font-family:inherit!important;font-weight:600!important;font-size:17px!important;line-height:1.3!important;color:#fff!important;text-transform:none!important;cursor:pointer}
+.chn .frm_submit button:hover{background:#7a3d00!important}
+.chn .frm_error{margin:4px 0 0!important;font-size:14px!important;color:#b3261e!important}
+.chn .frm_error_style{margin:0 0 12px!important;padding:10px 14px!important;border:0!important;border-radius:12px!important;background:#fbe4dc!important;font-size:15px!important;color:#7a1d12!important}
+.chn .frm_message{margin:0!important;padding:16px 18px!important;border:0!important;border-radius:14px!important;background:#e9ecd6!important;color:#271a13!important}
+.chn :is(button,a):focus-visible,.pum:has(.chn) .pum-close:focus-visible{outline:3px solid #1081bf!important;outline-offset:2px}
+@media (max-width:760px){.pum:has(.chn) .pum-container{inset:auto 10px calc(72px + env(safe-area-inset-bottom)) 10px!important;width:auto!important;max-width:none!important;max-height:calc(100vh - 170px)!important}.chn{padding:28px 18px 18px}.chn .chn-vrch{gap:16px;margin:0 38px 14px 4px}.chn .chn-vrch img{width:58px;height:74px}.chn .chn-vrch h2{font-size:22px!important}.chn .chn-vrch p{font-size:15px}}
+</style>
+<div class="chn-vrch"><img src="https://chamakayurveda.com/wp-content/uploads/chamak-lp-kerala-jezero-m.webp" width="640" height="480" alt="" /><div><h2>News from India</h2><p>New retreat dates and Ayurvedic tips by email.</p></div></div>
+[formidable id=4]
+</div>
+<script>
+(function () {
+var o = document.querySelector('.chn');
+if (!o) { return; }
+function rozbal() { o.classList.add('cele'); }
+/* nejdřív je vidět jen e-mail, zbytek se ukáže, až když někdo začne vyplňovat */
+o.addEventListener('input', rozbal);
+o.addEventListener('submit', function (e) {
+if (o.classList.contains('cele')) { return; }
+rozbal();
+if (o.querySelector('[aria-required="true"]:not([type="email"])')) { e.preventDefault(); e.stopImmediatePropagation(); }
+}, true);
+o.addEventListener('click', function (e) {
+if (o.classList.contains('cele')) { return; }
+if (e.target.closest('.frm_submit')) { e.preventDefault(); rozbal(); }
+}, true);
+})();
+</script>
+<!-- /wp:html -->
