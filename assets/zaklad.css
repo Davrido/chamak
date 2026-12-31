@@ -1,0 +1,4 @@
+@font-face{font-family:'Hind';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/Hind_400Regular.woff2) format('woff2')}
+@font-face{font-family:'Hind';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/Hind_600SemiBold.woff2) format('woff2')}
+@font-face{font-family:'Kalnia';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/Kalnia_500Medium.woff2) format('woff2')}
+html{-webkit-text-size-adjust:100%}body{margin:0;overflow-x:hidden}#main{background:#fff}

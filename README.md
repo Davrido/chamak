@@ -1,7 +1,8 @@
 # Chamak Ayurveda – náhled webu
 
-Náhled nové úvodní stránky, častých dotazů a rezervace rozhovoru.
+Náhled úvodní stránky a stránek O nás, Rozhovor, Časté dotazy a Kontakt, česky a anglicky.
 
-**Náhled:** https://davrido.github.io/chamak/
+**Česky:** https://davrido.github.io/chamak/
+**Anglicky:** https://davrido.github.io/chamak/en/
 
-Stránky mají vypnuté indexování ve vyhledávačích a formulář se z náhledu neodesílá.
+Stránky mají vypnuté indexování ve vyhledávačích a formuláře se z náhledu neodesílají.
