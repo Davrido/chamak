@@ -10,7 +10,7 @@
 /* Náhled: když prohlížeč drží starou verzi, načte se sama nová. */
 fetch('../verze.txt?' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
 v = v.trim();
-if (v && v !== '2b20e52f' && location.search.indexOf(v) === -1) { location.replace(location.pathname + '?v=' + v + location.hash); }
+if (v && v !== '13b3e9f0' && location.search.indexOf(v) === -1) { location.replace(location.pathname + '?v=' + v + location.hash); }
 }).catch(function () {});
 </script>
 <meta name="theme-color" content="#fffaf2">
@@ -19,7 +19,7 @@ if (v && v !== '2b20e52f' && location.search.indexOf(v) === -1) { location.repla
 <meta property="og:image" content="https://davrido.github.io/chamak/assets/img/nahled-odkazu.jpg">
 <link rel="alternate" hreflang="en" href="https://davrido.github.io/chamak/en/goa/">
 <link rel="icon" type="image/png" href="../assets/img/ikona.png">
-<link rel="stylesheet" href="../assets/zaklad.css?v=2b20e52f">
+<link rel="stylesheet" href="../assets/zaklad.css?v=13b3e9f0">
 </head>
 <body>
 <div id="boxed-wrapper"><div id="wrapper"><div class="fusion-tb-header">
@@ -462,7 +462,6 @@ window.addEventListener('pageshow', function () { p.classList.remove('jede'); })
 .chs .pb-cenik{padding:24px 20px 24px;margin-inline:-6px}.chs .pb-cenik td{font-size:18px;padding-left:12px}.chs .pb-karta{padding:24px 22px 20px;margin-inline:-6px}
 .chs .pb-sr{margin-inline:-6px}.chs .pb-sr table,.chs .pb-sr tbody,.chs .pb-sr tr,.chs .pb-sr :is(td,th){display:block}.chs .pb-sr thead{display:none}.chs .pb-sr tr{padding:18px 16px 16px;border-top:1.5px solid #ecdcc4}.chs .pb-sr tr:first-child{border:0}.chs .pb-sr tbody th{padding:0 4px 10px;border:0;font-size:18px}.chs .pb-sr td{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:9px 12px 7px;border:0;font-size:16px}.chs .pb-sr td::before{content:attr(data-l);font-size:14px;font-weight:400;line-height:1.35;color:#583c06}.chs .pb-sr td.my{border-radius:14px;margin:0 0 4px}.chs .pb-sr td.my::before{color:#f8cf9d}}
 @media (max-width:480px){.chs .pb-dalsi{grid-template-columns:minmax(0,1fr);gap:16px}}
-
 /* kreslená scéna */
 .chs .sc{position:relative;margin:34px 0 0;border-radius:26px;overflow:hidden;background:#2d1838;color:#fffaf2}
 .chs .sc-okno{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
