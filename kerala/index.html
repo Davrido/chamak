@@ -10,7 +10,7 @@
 /* Náhled: když prohlížeč drží starou verzi, načte se sama nová. */
 fetch('../verze.txt?' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
 v = v.trim();
-if (v && v !== '2671e5c2' && location.search.indexOf(v) === -1) { location.replace(location.pathname + '?v=' + v + location.hash); }
+if (v && v !== '2719d6f4' && location.search.indexOf(v) === -1) { location.replace(location.pathname + '?v=' + v + location.hash); }
 }).catch(function () {});
 </script>
 <meta name="theme-color" content="#fffaf2">
@@ -19,7 +19,7 @@ if (v && v !== '2671e5c2' && location.search.indexOf(v) === -1) { location.repla
 <meta property="og:image" content="https://davrido.github.io/chamak/assets/img/nahled-odkazu.jpg">
 <link rel="alternate" hreflang="en" href="https://davrido.github.io/chamak/en/kerala/">
 <link rel="icon" type="image/png" href="../assets/img/ikona.png">
-<link rel="stylesheet" href="../assets/zaklad.css?v=2671e5c2">
+<link rel="stylesheet" href="../assets/zaklad.css?v=2719d6f4">
 </head>
 <body>
 <div id="boxed-wrapper"><div id="wrapper"><div class="fusion-tb-header">
@@ -355,7 +355,7 @@ window.addEventListener('pageshow', function () { p.classList.remove('jede'); })
 .chs .pb-met{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;list-style:none}
 .chs .pb-met li{display:flex;align-items:center;gap:9px;margin:0;padding:8px 16px 7px 11px;border-radius:999px;background:#5e2f5f;font-size:16px;font-weight:600;line-height:1.3;color:#fffaf2;list-style:none}
 .chs .pb-met .ik{width:28px;height:28px;color:#fffaf2;stroke-width:2.8}.chs .pb-met .ik .a{fill:#f0a63c}.chs .pb-met .ik .c{stroke:#f0a63c}
-.chs blockquote.pb-cit{position:relative;margin:22px 0 0;padding:2px 0 2px 22px;border:0;border-left:3px solid #cb6904;background:none;font-family:inherit!important;font-size:18px;font-style:normal;line-height:1.5;letter-spacing:0;color:inherit}
+.chs blockquote.pb-cit{position:relative;margin:22px 0 0;padding:2px 0 2px 22px;border:0;border-left:3px solid #cb6904!important;background:none;font-family:inherit!important;font-size:18px;font-style:normal;line-height:1.5;letter-spacing:0;color:inherit}
 .chs blockquote.pb-cit::before,.chs blockquote.pb-cit::after{content:none}
 .chs .pb-cit cite{display:block;margin:5px 0 0;font-style:normal;font-weight:600;font-size:16px;color:#a85400}
 .chs .ob .pb-cit cite{color:#f8cf9d}
@@ -402,7 +402,7 @@ window.addEventListener('pageshow', function () { p.classList.remove('jede'); })
 .chs .pb-rec figure.dalsi{display:none}.chs .pb-rec.vse figure.dalsi{display:block}
 .chs .pb-vic{margin:26px 0 0}.chs .pb-vic a{font-weight:600}
 .chs button.tl{border:0;font-family:inherit;cursor:pointer;margin:0;text-transform:none;letter-spacing:0;-webkit-appearance:none;appearance:none}
-.chs :is(.pb-vic,.pb-text p,.pb-otazky p,.pb-pozn) a{text-decoration:underline}
+.chs :is(.pb-vic,.pb-text p,.pb-otazky p,.pb-pozn) a{text-decoration:underline!important}
 /* cena */
 .chs .pb-cena{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;margin:32px 0 0;align-items:start}
 .chs .pb-cenik{padding:30px 34px 28px;border-radius:26px;background:#481e49;color:#fffaf2}

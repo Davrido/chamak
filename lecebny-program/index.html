@@ -10,7 +10,7 @@
 /* Náhled: když prohlížeč drží starou verzi, načte se sama nová. */
 fetch('../verze.txt?' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
 v = v.trim();
-if (v && v !== '2671e5c2' && location.search.indexOf(v) === -1) { location.replace(location.pathname + '?v=' + v + location.hash); }
+if (v && v !== '2719d6f4' && location.search.indexOf(v) === -1) { location.replace(location.pathname + '?v=' + v + location.hash); }
 }).catch(function () {});
 </script>
 <meta name="theme-color" content="#fffaf2">
@@ -19,7 +19,7 @@ if (v && v !== '2671e5c2' && location.search.indexOf(v) === -1) { location.repla
 <meta property="og:image" content="https://davrido.github.io/chamak/assets/img/nahled-odkazu.jpg">
 <link rel="alternate" hreflang="en" href="https://davrido.github.io/chamak/en/panchakarma/">
 <link rel="icon" type="image/png" href="../assets/img/ikona.png">
-<link rel="stylesheet" href="../assets/zaklad.css?v=2671e5c2">
+<link rel="stylesheet" href="../assets/zaklad.css?v=2719d6f4">
 </head>
 <body>
 <div id="boxed-wrapper"><div id="wrapper"><div class="fusion-tb-header">
@@ -382,7 +382,7 @@ window.addEventListener('pageshow', function () { p.classList.remove('jede'); })
 .chs .lp-dny{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 34px;margin:30px 0 0}
 .chs .lp-dny b{display:block;font-weight:600;font-size:30px;line-height:1.2;color:#f8cf9d}
 .chs .lp-dny p{margin:4px 0 0;font-size:17px;line-height:1.5}
-.chs .lp-dny blockquote{margin:14px 0 0;padding:0 0 0 16px;border:0;border-left:3px solid #cb6904;background:none;font-family:inherit!important;font-size:16px;font-style:normal;line-height:1.5;letter-spacing:0;color:#f3dcc0}
+.chs .lp-dny blockquote{margin:14px 0 0;padding:0 0 0 16px;border:0;border-left:3px solid #cb6904!important;background:none;font-family:inherit!important;font-size:16px;font-style:normal;line-height:1.5;letter-spacing:0;color:#f3dcc0}
 .chs .lp-dny blockquote::before,.chs .lp-dny blockquote::after{content:none}
 .chs .lp-dny cite{display:block;font-style:normal;font-weight:600;color:#fffaf2}
 .chs .lp-ob{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 24px;margin:34px 0 0;padding:0;list-style:none}
@@ -394,7 +394,7 @@ window.addEventListener('pageshow', function () { p.classList.remove('jede'); })
 @media (max-width:1000px){.chs .lp-u,.chs .lp-dv{grid-template-columns:minmax(0,1fr)}.chs .lp-3{grid-template-columns:minmax(0,1fr)}.chs .lp-uc,.chs ol.lp-kr{grid-template-columns:repeat(2,minmax(0,1fr))}.chs .lp-ob{grid-template-columns:repeat(3,minmax(0,1fr))}.chs .lp-pas{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){.chs section.lp-hero{padding:40px 20px 50px}.chs .lotos{margin-inline:-12px}.chs .lotos .pl text{font-size:24px}.chs .lp-pro{grid-template-columns:minmax(0,1fr)}.chs .lp-pro .fo{width:min(270px,calc(100% - 54px));order:2}.chs .lp-uc{gap:24px 18px}.chs .lp-uc li{font-size:16px}.chs ol.lp-kr{grid-template-columns:minmax(0,1fr);gap:30px}.chs .lp-osa{padding:26px 22px 28px;margin-inline:-6px;border-radius:24px}.chs .lp-cara{display:none}.chs .lp-dny{grid-template-columns:minmax(0,1fr);margin:0}.chs .lp-ob{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}.chs .lp-k{padding:26px 24px 22px}
 .chs .lp-pas{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-20px;padding:0 20px}.chs .lp-pas::-webkit-scrollbar{display:none}.chs .lp-pas img{flex:0 0 200px;width:200px;height:250px;scroll-snap-align:center}}
-.chs .lp-kont a{color:#f8cf9d;font-weight:600}
+.chs .lp-kont a{color:#f8cf9d;font-weight:600;text-decoration:underline!important}
 </style>
 <div class="chs chs-plna" lang="cs">
 <section class="lp-hero"><div class="in lp-u"><div><h1>Léčebný program panchakarma</h1><p class="perex">Pancha znamená pět, karma léčba. Panchakarma je pět očistných metod, kterými ajurvéda pomáhá tělu zbavit se toho, co ho zatěžuje.</p><p class="perex" style="margin-top:16px">Pobyty probíhají v&nbsp;krásných přírodních místech Indie a&nbsp;pomůžou vám tělo vyčistit, zregenerovat a&nbsp;omladit. Klepněte na lístek lotosu a&nbsp;uvidíte, co která metoda dělá.</p><div class="radek"><a class="tl" href="../rozhovor/">Rezervovat rozhovor</a><a class="tl obrys" href="#kde">Kde ji můžete zažít</a></div></div>
