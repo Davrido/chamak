@@ -1,0 +1,95 @@
+<!-- wp:html -->
+<!-- Chamak Ayurveda – okno s newsletterem, česky i anglicky (jazyk pozná samo podle stránky) – celé vložit do obsahu popupu v Popup Makeru -->
+<div class="chn">
+<style>
+/* malé okno v rohu místo okna přes celou stránku, nastavení Popup Makeru přebíjí samo */
+html:has(.pum-active .chn),html:has(.pum-active .chn) body{overflow:visible!important;padding-right:0!important;margin-right:0!important}
+html.pum-open:has(.pum-active .chn) body>*:not([aria-modal="true"]){padding-right:0!important}
+.pum:has(.chn),.pum.pum-overlay:has(.chn){background:none!important;pointer-events:none!important;overflow:visible!important}
+.pum:has(.chn) .pum-container{position:fixed!important;inset:auto 24px 24px auto!important;width:400px!important;min-width:0!important;max-width:calc(100vw - 32px)!important;height:auto!important;max-height:calc(100vh - 140px)!important;margin:0!important;padding:0!important;border:0!important;border-radius:24px!important;background:#fffaf2!important;box-shadow:0 0 0 1.5px #dcc6a4,0 18px 50px rgba(72,30,73,.28)!important;overflow:hidden auto!important;pointer-events:auto!important}
+.pum:has(.chn) .pum-content{padding:0!important;margin:0!important;max-height:none!important;outline:0}
+.pum:has(.chn) .pum-content>p:empty{display:none}
+.pum:has(.chn) .pum-close{position:absolute!important;inset:12px 12px auto auto!important;width:40px!important;height:40px!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:12px!important;background:#f6ebdd!important;box-shadow:none!important;color:transparent!important;font-size:0!important;line-height:0!important;letter-spacing:0!important;text-indent:0!important;text-shadow:none!important;overflow:hidden!important;opacity:1!important;cursor:pointer;z-index:3}
+.pum:has(.chn) .pum-close::before,.pum:has(.chn) .pum-close::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:2.4px;margin:-1.2px 0 0 -9px;border-radius:2px;background:#481e49;transform:rotate(45deg)}
+.pum:has(.chn) .pum-close::after{transform:rotate(-45deg)}
+.pum:has(.chn) .pum-close:hover{background:#481e49!important}
+.pum:has(.chn) .pum-close:hover::before,.pum:has(.chn) .pum-close:hover::after{background:#fffaf2}
+html[lang^="cs"] .chn .en,html:not([lang^="cs"]) .chn .cs{display:none!important}
+.chn{position:relative;font-family:'Hind',Arial,sans-serif;font-size:17px;line-height:1.45;color:#271a13;padding:0 26px 26px;background:#fffaf2}
+.chn *{box-sizing:border-box}
+.chn .chn-cary{position:absolute;left:0;top:0;width:100%;height:170px;overflow:hidden;pointer-events:none}
+.chn .chn-cary path{fill:none;stroke-width:2;stroke-linecap:round}
+.chn .chn-cary .c{stroke-dasharray:1;stroke-dashoffset:1;animation:chn-kresli 1.9s cubic-bezier(.45,.05,.3,1) .25s forwards}
+.chn .chn-cary .c1{animation-delay:.43s}.chn .chn-cary .c2{animation-delay:.61s}
+.chn .chn-cary .l{stroke-dasharray:.07 .93;stroke-dashoffset:.07;opacity:0;animation:chn-svetlo 6s linear 2.6s infinite}
+.chn .chn-cary .l1{animation-delay:2.8s}.chn .chn-cary .l2{animation-delay:3s}
+@keyframes chn-kresli{to{stroke-dashoffset:0}}
+@keyframes chn-svetlo{0%{stroke-dashoffset:.07;opacity:1}70%{stroke-dashoffset:-.93;opacity:1}71%,100%{stroke-dashoffset:-.93;opacity:0}}
+.chn .chn-vrch{position:relative;display:flex;align-items:center;gap:32px;height:148px;margin:0 0 32px 8px;padding:26px 30px 0 0}
+.chn .chn-vrch img{flex:0 0 auto;display:block;width:96px!important;height:122px!important;max-width:none!important;margin:0;object-fit:cover;border-radius:48px 48px 0 0}
+.chn .chn-vrch h2{margin:0 0 6px!important;padding:0;font-family:'Kalnia',Georgia,serif!important;font-weight:500!important;font-size:25px!important;line-height:1.15!important;letter-spacing:0!important;color:#481e49!important;text-transform:none}
+.chn .chn-vrch p{margin:0;font-size:16px;color:#583c06}
+.chn fieldset{border:0;margin:0;padding:0}
+.chn .frm_fields_container{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px!important}
+.chn .frm_fields_container>.frm_form_field{grid-column:1/-1!important;width:auto!important;margin:0!important;padding:0!important}
+.chn .frm_fields_container>:has(input[type=email]){order:-1}
+.chn:not(.cele) .frm_fields_container>.frm_form_field:not(:has(input[type=email])):not(:has(.frm_submit)){display:none!important}
+.chn .frm_fields_container>.frm_half:not(:has(input[type=email])){grid-column:span 1!important}
+.chn .frm_primary_label{display:block;margin:0 0 5px!important;padding:0!important;font-family:inherit!important;font-weight:600!important;font-size:15px!important;line-height:1.35!important;color:#481e49!important}
+.chn .frm_primary_label:not(:has(.frm_required:not(:empty))):empty{display:none}
+.chn .vertical_radio>.frm_primary_label{display:none!important}
+.chn .frm_required{color:#a85400!important}
+.chn :is(input[type=text],input[type=email]):not(.frm_verify){display:block;width:100%!important;height:auto!important;min-height:0!important;margin:0!important;padding:12px 14px 10px!important;border:1.5px solid #d9c4a5!important;border-radius:12px!important;background:#fff!important;box-shadow:none!important;font-family:inherit!important;font-size:17px!important;line-height:1.35!important;color:#271a13!important}
+.chn :is(input[type=text],input[type=email]):focus{border-color:#cb6904!important;outline:2px solid #cb6904!important;outline-offset:0}
+.chn .frm_checkbox{margin:0!important}
+.chn .frm_checkbox label{display:grid!important;grid-template-columns:22px 1fr;gap:10px;margin:0!important;padding:0!important;font-family:inherit!important;font-weight:400!important;font-size:15px!important;line-height:1.4!important;color:#271a13!important;text-indent:0!important}
+.chn .frm_checkbox input{width:20px!important;height:20px!important;margin:1px 0 0!important;accent-color:#a85400}
+.chn .frm_description{margin:6px 0 0!important;font-family:inherit!important;font-size:13px!important;line-height:1.4!important;color:#583c06!important}
+.chn .frm_submit{margin:0!important;padding:0!important}
+.chn .frm_submit button{display:block!important;width:100%!important;height:auto!important;margin:0!important;padding:14px 20px 12px!important;border:0!important;border-radius:12px!important;background:#a85400!important;box-shadow:none!important;font-family:inherit!important;font-weight:600!important;font-size:17px!important;line-height:1.3!important;color:#fff!important;text-transform:none!important;cursor:pointer}
+.chn .frm_submit button:hover{background:#7a3d00!important}
+.chn .frm_error{margin:4px 0 0!important;font-size:14px!important;color:#b3261e!important}
+.chn .frm_error_style{margin:0 0 12px!important;padding:10px 14px!important;border:0!important;border-radius:12px!important;background:#fbe4dc!important;font-size:15px!important;color:#7a1d12!important}
+.chn .frm_message{margin:0!important;padding:16px 18px!important;border:0!important;border-radius:14px!important;background:#e9ecd6!important;color:#271a13!important}
+.chn :is(button,a):focus-visible,.pum:has(.chn) .pum-close:focus-visible{outline:3px solid #1081bf!important;outline-offset:2px}
+@media (max-width:760px){.pum:has(.chn) .pum-container{inset:auto 10px calc(72px + env(safe-area-inset-bottom)) 10px!important;width:auto!important;max-width:none!important;max-height:calc(100vh - 170px)!important}.chn{padding:0 18px 18px}.chn .chn-vrch{margin-left:16px;gap:28px;padding-right:34px}.chn .chn-vrch h2{font-size:23px!important}.chn .chn-vrch p{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.chn .chn-cary .c{animation:none;stroke-dashoffset:0}.chn .chn-cary .l{animation:none}}
+</style>
+<svg class="chn-cary" aria-hidden="true" focusable="false"><path class="c c0" pathLength="1" stroke="#1081bf" d="M-8 153H20Q29 153 29 144V74A53 53 0 0 1 135 74V144Q135 153 144 153q30 -7 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0"/><path class="c c1" pathLength="1" stroke="#cb6904" d="M-8 148H15Q24 148 24 139V74A58 58 0 0 1 140 74V139Q140 148 149 148q30 -7 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0"/><path class="c c2" pathLength="1" stroke="#a9ab7f" d="M-8 143H10Q19 143 19 134V74A63 63 0 0 1 145 74V134Q145 143 154 143q30 -7 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0"/><path class="l l0" pathLength="1" stroke="#8fd0f2" d="M-8 153H20Q29 153 29 144V74A53 53 0 0 1 135 74V144Q135 153 144 153q30 -7 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0"/><path class="l l1" pathLength="1" stroke="#f6c083" d="M-8 148H15Q24 148 24 139V74A58 58 0 0 1 140 74V139Q140 148 149 148q30 -7 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0"/><path class="l l2" pathLength="1" stroke="#e6e7cf" d="M-8 143H10Q19 143 19 134V74A63 63 0 0 1 145 74V134Q145 143 154 143q30 -7 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0"/></svg><div class="chn-vrch"><img src="https://chamakayurveda.com/wp-content/uploads/chamak-lp-backwaters-m.webp" width="640" height="377" alt="" /><div><h2><span class="cs">Novinky z&nbsp;Indie</span><span class="en">News from India</span></h2><p><span class="cs">Nové termíny pobytů a&nbsp;tipy z&nbsp;ajurvédy do e-mailu.</span><span class="en">New retreat dates and Ayurvedic tips by email.</span></p></div></div>
+[formidable id=4]
+</div>
+<script>
+(function () {
+var o = document.querySelector('.chn');
+if (!o) { return; }
+var cs = document.documentElement.lang.indexOf('cs') === 0;
+var t = o.querySelector('.frm_submit button');
+if (t) { t.textContent = cs ? 'Odebírat novinky' : 'Subscribe'; }
+/* na českých stránkách se popisky formuláře samy přepnou do češtiny */
+var S = cs ? [['Surename cannot be blank.', 'Doplňte prosím příjmení.'], ['Name cannot be blank.', 'Doplňte prosím jméno.'], ['Email cannot be blank.', 'Doplňte prosím e-mail.'], ['Email is invalid', 'Zkontrolujte prosím e-mail.'], ['Surname', 'Příjmení'], ['Name', 'Jméno'], ['Email', 'E-mail'], ['Yes, I would like to subscribe to the newsletter to be informed about further news.', 'Ano, chci dostávat newsletter s novinkami.'], ['By clicking the checkbox to send the newsletter registration, I agree with the processing of personal data for the purpose of sending the newsletter.', 'Zaškrtnutím souhlasím se zpracováním osobních údajů pro zasílání newsletteru.']] : [['Surename', 'Surname']];
+var w = document.createTreeWalker(o, NodeFilter.SHOW_TEXT), n;
+while ((n = w.nextNode())) {
+if (n.parentNode.closest('script,style,.chn-vrch')) { continue; }
+S.some(function (p) { if (n.textContent.indexOf(p[0]) === -1) { return false; } n.textContent = n.textContent.replace(p[0], p[1]); return true; });
+}
+o.querySelectorAll('[data-reqmsg],[data-invmsg]').forEach(function (e) { ['data-reqmsg', 'data-invmsg'].forEach(function (a) { S.some(function (p) { if (e.getAttribute(a) !== p[0]) { return false; } e.setAttribute(a, p[1]); return true; }); }); });
+if (cs) {
+o.querySelectorAll('.frm_error_style').forEach(function (e) { e.textContent = 'Něco chybí. Zkontrolujte prosím označená pole.'; });
+o.querySelectorAll('.frm_message').forEach(function (e) { e.textContent = 'Děkujeme, vaše přihláška dorazila.'; });
+}
+if (o.querySelector('.frm_error_style')) { o.classList.add('cele'); }
+function rozbal() { o.classList.add('cele'); }
+/* nejdřív je vidět jen e-mail, zbytek se ukáže, až když někdo začne vyplňovat */
+o.addEventListener('input', rozbal);
+o.addEventListener('submit', function (e) {
+if (o.classList.contains('cele')) { return; }
+rozbal();
+if (o.querySelector('[aria-required="true"]:not([type="email"])')) { e.preventDefault(); e.stopImmediatePropagation(); }
+}, true);
+o.addEventListener('click', function (e) {
+if (o.classList.contains('cele')) { return; }
+if (e.target.closest('.frm_submit')) { e.preventDefault(); rozbal(); }
+}, true);
+})();
+</script>
+<!-- /wp:html -->
