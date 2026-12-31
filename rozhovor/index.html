@@ -10,7 +10,7 @@
 /* Náhled: když prohlížeč drží starou verzi, načte se sama nová. */
 fetch('../verze.txt?' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
 v = v.trim();
-if (v && v !== '231c96eb' && location.search.indexOf(v) === -1) { location.replace(location.pathname + '?v=' + v + location.hash); }
+if (v && v !== '0f8aaa69' && location.search.indexOf(v) === -1) { location.replace(location.pathname + '?v=' + v + location.hash); }
 }).catch(function () {});
 </script>
 <meta name="theme-color" content="#fffaf2">
@@ -19,7 +19,7 @@ if (v && v !== '231c96eb' && location.search.indexOf(v) === -1) { location.repla
 <meta property="og:image" content="https://davrido.github.io/chamak/assets/img/nahled-odkazu.jpg">
 <link rel="alternate" hreflang="en" href="https://davrido.github.io/chamak/en/interview/">
 <link rel="icon" type="image/png" href="../assets/img/ikona.png">
-<link rel="stylesheet" href="../assets/zaklad.css?v=231c96eb">
+<link rel="stylesheet" href="../assets/zaklad.css?v=0f8aaa69">
 </head>
 <body>
 <div id="boxed-wrapper"><div id="wrapper"><div class="fusion-tb-header">
@@ -46,7 +46,7 @@ html:has(.chh):not(:has(.chlp)){scroll-padding-top:110px}
 /* časté dotazy a rozhovor navážou rovnou na menu a patičku */
 #main:has(:is(.chfaq,[data-rozhovor-den],.chs-plna)){padding:0!important;background:#f6ebdd!important}
 .chfaq{border-radius:0!important}
-.post-content>div:has([data-rozhovor-den]):not(.chs){border-image:linear-gradient(#f6ebdd,#f6ebdd) fill 0/0/0 100vw!important;padding-top:56px!important;padding-bottom:72px!important}
+.post-content>div:has([data-rozhovor-den]):not(.chs,:has(.chs)){border-image:linear-gradient(#f6ebdd,#f6ebdd) fill 0/0/0 100vw!important;padding-top:56px!important;padding-bottom:72px!important}
 /* lišta */
 .chh-lista{position:fixed;z-index:9990;top:0;left:0;right:0;background:#fffaf2}
 .admin-bar .chh-lista{top:32px}
