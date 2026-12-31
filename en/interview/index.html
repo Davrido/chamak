@@ -10,7 +10,7 @@
 /* Náhled: když prohlížeč drží starou verzi, načte se sama nová. */
 fetch('../../verze.txt?' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
 v = v.trim();
-if (v && v !== '01dfbd53' && location.search.indexOf(v) === -1) { location.replace(location.pathname + '?v=' + v + location.hash); }
+if (v && v !== '27bd04f4' && location.search.indexOf(v) === -1) { location.replace(location.pathname + '?v=' + v + location.hash); }
 }).catch(function () {});
 </script>
 <meta name="theme-color" content="#fffaf2">
@@ -19,7 +19,7 @@ if (v && v !== '01dfbd53' && location.search.indexOf(v) === -1) { location.repla
 <meta property="og:image" content="https://davrido.github.io/chamak/assets/img/nahled-odkazu.jpg">
 <link rel="alternate" hreflang="cs" href="https://davrido.github.io/chamak/rozhovor/">
 <link rel="icon" type="image/png" href="../../assets/img/ikona.png">
-<link rel="stylesheet" href="../../assets/zaklad.css?v=01dfbd53">
+<link rel="stylesheet" href="../../assets/zaklad.css?v=27bd04f4">
 </head>
 <body>
 <div id="boxed-wrapper"><div id="wrapper"><div class="fusion-tb-header">
@@ -40,7 +40,7 @@ html:has(.chh):not(:has(.chlp)){scroll-padding-top:110px}
 .chh p{display:contents}.chh br{display:none}
 /* landing page: vypnout prázdné odstavce a zalomení, které do kódu přidává WordPress */
 .chlp-kontakt p{display:contents}.chlp-kontakt br{display:none}
-.chlp p:empty,.post-content>p:empty,.post-content>p:has(>link){display:none!important}
+.chlp p:empty,.post-content>p:empty,.post-content>p:has(>:is(link,style,script):only-child){display:none!important}
 .chlp p:has(>.chlp-videa){display:contents}
 .chlp .chlp-vic{margin:36px 0 0}
 /* časté dotazy a rozhovor navážou rovnou na menu a patičku */
@@ -182,7 +182,7 @@ if (cil) { jazyk.href = cil.href; }
 /* stránka hned pod menu a až k patičce, bez bílých okrajů Avady */
 #main:has(.chs-plna){padding:0!important;background:#f6ebdd!important}
 #main :is(.fusion-row,.fusion-fullwidth,.fusion-layout-column,.fusion-column-wrapper,.fusion-text):has(.chs-plna){display:contents!important}
-.post-content>p:empty,.post-content>p:has(>link){display:none!important}
+.post-content>p:empty,.post-content>p:has(>:is(link,style,script):only-child){display:none!important}
 .chs-plna{margin:0;overflow-x:clip}
 .chs{font-family:'Hind',Arial,sans-serif;font-size:18px;line-height:1.6;color:#271a13;background:#f6ebdd}
 .chs *{box-sizing:border-box}
