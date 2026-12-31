@@ -10,7 +10,7 @@
 /* Náhled: když prohlížeč drží starou verzi, načte se sama nová. */
 fetch('../verze.txt?' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
 v = v.trim();
-if (v && v !== '5ee1bd0a' && location.search.indexOf(v) === -1) { location.replace(location.pathname + '?v=' + v + location.hash); }
+if (v && v !== 'a458adf4' && location.search.indexOf(v) === -1) { location.replace(location.pathname + '?v=' + v + location.hash); }
 }).catch(function () {});
 </script>
 <meta name="theme-color" content="#fffaf2">
@@ -19,7 +19,7 @@ if (v && v !== '5ee1bd0a' && location.search.indexOf(v) === -1) { location.repla
 <meta property="og:image" content="https://davrido.github.io/chamak/assets/img/nahled-odkazu.jpg">
 <link rel="alternate" hreflang="en" href="https://davrido.github.io/chamak/en/panchakarma/">
 <link rel="icon" type="image/png" href="../assets/img/ikona.png">
-<link rel="stylesheet" href="../assets/zaklad.css?v=5ee1bd0a">
+<link rel="stylesheet" href="../assets/zaklad.css?v=a458adf4">
 </head>
 <body>
 <div id="boxed-wrapper"><div id="wrapper"><div class="fusion-tb-header">
